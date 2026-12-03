@@ -29,7 +29,7 @@ export interface Heightmap {
 export const useZones = () =>
   useQuery({
     queryKey: ["zones"],
-    queryFn: async () => (await (await fetch("/zones/zones.json")).json()) as Zone[],
+    queryFn: async () => (await (await fetch(`${import.meta.env.BASE_URL}zones/zones.json`)).json()) as Zone[],
     staleTime: Infinity,
   });
 
@@ -42,7 +42,10 @@ export function useHeightmap(zone: Zone | undefined) {
   return useQuery({
     queryKey: ["heightmap", zone?.id],
     queryFn: async (): Promise<Heightmap> => {
-      const buf = await (await fetch(zone!.file)).arrayBuffer();
+      const response = await fetch(`${import.meta.env.BASE_URL}${zone!.file.replace(/^\//, "")}`);
+      if (!response.ok) throw new Error(`Heightmap HTTP ${response.status}`);
+      const buf = await response.arrayBuffer();
+      if (buf.byteLength !== zone!.width * zone!.height * 4) throw new Error("Invalid heightmap size");
       return { zone: zone!, h: new Float32Array(buf) };
     },
     enabled: !!zone,
