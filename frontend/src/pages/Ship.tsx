@@ -72,8 +72,8 @@ export function Ship() {
   if (crewQ.isSuccess && !crew) return <ShipPicker />;
 
   return (
-    <div className="flex h-full">
-      <aside className="flex w-[380px] shrink-0 flex-col border-r bg-sidebar max-md:w-full max-md:max-w-[340px]">
+    <div className="flex h-full max-md:flex-col max-md:overflow-y-auto">
+      <aside className="flex w-[380px] shrink-0 flex-col border-r bg-sidebar max-md:w-full max-md:max-h-[48dvh] max-md:border-r-0">
         <div className="p-4 pb-3">
           <div className="flex items-center justify-between">
             <Brand product={t("ship.brand")} icon={<ShipIcon />} />
@@ -113,10 +113,10 @@ export function Ship() {
           </div>
         </ScrollArea>
         <Separator />
-        <a href={`/helmet/${crewId}`} target="_blank" rel="noreferrer" className="p-3 text-center text-xs text-muted-foreground hover:text-foreground">{t("ship.open_helmet")}</a>
+        <a href={`${import.meta.env.BASE_URL}helmet/${crewId}`} target="_blank" rel="noreferrer" className="p-3 text-center text-xs text-muted-foreground hover:text-foreground">{t("ship.open_helmet")}</a>
       </aside>
 
-      <main className="relative isolate min-w-0 flex-1 max-md:hidden">
+      <main className="relative isolate min-w-0 flex-1 max-md:min-h-[52dvh]">
         {zone && hm.data && crew ? (
           <ShipMap zone={zone} hm={hm.data} crew={crew} home={home} plans={plans.data ?? []} sel={sel} active={active} env={env} astro={astro}
             start={sel ? startOf(sel) : null} draft={sel ? drafts[sel.id] ?? null : null} probe={probe}
@@ -126,7 +126,7 @@ export function Ship() {
               setDrafts((d) => { const next = { ...d }; delete next[sel.id]; return next; });
             }}
             onSelect={setSelId} />
-        ) : <div className="grid h-full place-items-center text-sm text-muted-foreground">{t("ship.loading_map")}</div>}
+        ) : <div className="grid h-full place-items-center text-sm text-muted-foreground">{hm.error ? <ErrorNote error={hm.error} /> : t("ship.loading_map")}</div>}
       </main>
       {crew && raising && <EventDialog open onOpenChange={setRaising} crews={[crew]} crew={crew} source="ship" />}
     </div>
