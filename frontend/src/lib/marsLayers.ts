@@ -75,7 +75,7 @@ export const activeGroup = (type: string): keyof typeof ACTIVE_COLORS =>
 let features: Promise<ScienceFeatures> | null = null;
 /** the point layers' data, fetched once on first use */
 export function loadScienceFeatures() {
-  features ??= fetch("/data/science_features.json").then((r) => {
+  features ??= fetch(`${import.meta.env.BASE_URL}data/science_features.json`).then((r) => {
     if (!r.ok) throw new Error(`science_features.json: HTTP ${r.status}`);
     return r.json() as Promise<ScienceFeatures>;
   }).catch((e) => { features = null; throw e; });
@@ -93,7 +93,7 @@ export interface JezeroGeology {
 
 let jezero: Promise<JezeroGeology> | null = null;
 export function loadJezeroGeology() {
-  jezero ??= fetch("/data/jezero_geology_zone.json").then((r) => {
+  jezero ??= fetch(`${import.meta.env.BASE_URL}data/jezero_geology_zone.json`).then((r) => {
     if (!r.ok) throw new Error(`jezero_geology_zone.json: HTTP ${r.status}`);
     return r.json() as Promise<JezeroGeology>;
   }).catch((e) => { jezero = null; throw e; });
