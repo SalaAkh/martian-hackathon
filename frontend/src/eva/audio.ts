@@ -346,7 +346,7 @@ export class SuitAudio {
     const path = `${voiceLang()}/${key}`;
     let rec = recordings.get(path);
     if (!rec) {
-      rec = fetch(`/voice/${path}.mp3`)
+      rec = fetch(`${import.meta.env.BASE_URL}voice/${path}.mp3`)
         .then((r) => (r.ok && (r.headers.get("content-type") ?? "").includes("audio") ? r.arrayBuffer() : null))
         .then((b) => (b ? ctx.decodeAudioData(b) : null))
         .catch(() => null);
