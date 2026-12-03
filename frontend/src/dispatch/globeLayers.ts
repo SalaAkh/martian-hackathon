@@ -8,7 +8,7 @@ import { LOW_END } from "../lib/globeFx";
 
 export const GLOBE_ZOOM = LOW_END ? 2 : 3;
 /** the globe's built-in Viking colour texture (scripts/build_globe_texture.py, zoom 3) */
-export const DEFAULT_TEXTURE = "/textures/mars-4k.jpg";
+export const DEFAULT_TEXTURE = `${import.meta.env.BASE_URL}textures/mars-4k.jpg`;
 
 const loadImage = (src: string) => new Promise<HTMLImageElement>((ok, fail) => {
   const img = new Image();
