@@ -193,8 +193,8 @@ function CrewPanel({ crew, plans, evs, now, onClose }: { crew: Crew; plans: Work
 
       <Separator />
       <div className="flex items-center gap-1 p-2">
-        <Button variant="ghost" size="sm" asChild><a href={`/ship/${crew.id}`} target="_blank" rel="noreferrer"><ExternalLink /> {t("dispatch.ship_console")}</a></Button>
-        <Button variant="ghost" size="sm" asChild><a href={`/helmet/${crew.id}`} target="_blank" rel="noreferrer"><ExternalLink /> {t("dispatch.helmet")}</a></Button>
+        <Button variant="ghost" size="sm" asChild><a href={`${import.meta.env.BASE_URL}ship/${crew.id}`} target="_blank" rel="noreferrer"><ExternalLink /> {t("dispatch.ship_console")}</a></Button>
+        <Button variant="ghost" size="sm" asChild><a href={`${import.meta.env.BASE_URL}helmet/${crew.id}`} target="_blank" rel="noreferrer"><ExternalLink /> {t("dispatch.helmet")}</a></Button>
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="ghost" size="sm" className="ml-auto text-destructive hover:text-destructive"><Trash2 /> {t("common.delete")}</Button>
