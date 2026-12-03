@@ -38,7 +38,7 @@ interface Props {
 export function ZoneLeafletMap({ zone, hm, onPick, children, className }: Props) {
   const { t } = useTranslation();
   const overlayIds = useMemo(() => ZONE_OVERLAYS.filter((o) => o !== "geology_jezero" || zone.id === "jezero"), [zone.id]);
-  const [choice, setChoice] = useState<LayerChoice>(() => loadChoice("zone", { base: "photo", overlays: [] }, ZONE_BASES, ZONE_OVERLAYS));
+  const [choice, setChoice] = useState<LayerChoice>(() => loadChoice("zone", { base: "relief", overlays: [] }, ZONE_BASES, ZONE_OVERLAYS));
   const choose = (c: LayerChoice) => { setChoice(c); saveChoice("zone", c); };
   const on = (o: LayerChoice["overlays"][number]) => choice.overlays.includes(o) && overlayIds.includes(o);
   const jez = useJezero(on("geology_jezero"));
@@ -56,6 +56,9 @@ export function ZoneLeafletMap({ zone, hm, onPick, children, className }: Props)
         maxBounds={bounds} maxBoundsViscosity={1} zoomSnap={0.25} zoomDelta={0.5} zoomControl={false} className="size-full">
         <Cover bounds={bounds} />
         <SciencePane />
+        {choice.base === "photo" && (
+          <ImageOverlay url={`${import.meta.env.BASE_URL}zones/${zone.id}-photo.jpg`} bounds={bounds} opacity={1} />
+        )}
         {choice.base === "photo" && (
           <>
             <TileLayer url={CTX} tileSize={256} maxNativeZoom={12} maxZoom={18} noWrap attribution="CTX (Caltech Murray Lab/Esri) · HiRISE (NASA/JPL/UArizona) · Mars Trek" />
